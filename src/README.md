@@ -4,7 +4,7 @@
 
 ## What is Causely 
 
-Causely is a [Causal AI platform][1] that supercharges your observability stack by using built-in intelligence to analyze your telemetry data and infer root causes in real time. It enables self-managed, resilient applications by combining observability with automated decision-making.
+Causely is a [Causal AI platform][1] that supercharges your observability stack by using built-in intelligence to analyze your telemetry data and diagnose what is causing issues in real time. It enables self-managed, resilient applications by combining observability with automated decision-making.
 
 Use Causely to:
 
@@ -12,7 +12,7 @@ Use Causely to:
 - **Improve Operational Efficiency**: Reduce MTTR and alert fatigue. Eliminate hours of manual troubleshooting and correlation work.
 - **Accelerate Feature Delivery**: Confidently ship new services by understanding the impact of every change across your environment.
 
- The **Causely Grafana Plugin** brings this reasoning directly into Grafana dashboards — showing root causes, impacted services, and SLO risks in context. It works by analyzing OpenTelemetry (OTEL) traces and metrics from your environment.
+ The **Causely Grafana Plugin** brings this reasoning directly into Grafana dashboards — showing active issues, the diagnosis behind each one, degraded services, and SLO risks in context. It works by analyzing OpenTelemetry (OTEL) traces and metrics from your environment.
 
 ## Requirements
 An active Causely subscription.  You can sign up for a free trial [here][3].
@@ -46,11 +46,16 @@ grafana cli plugins install esara-causely-app
 
 ## What You Get
 With Causely + Grafana, you can:
-- View the **root causes of all active anomalies** across your environment
-- Identify the **highest priority issue** impacting your services right now
+- See the **active issues** affecting your services, split into urgent and non-urgent, for any Causely scope
+- Understand **why** each issue is happening from its **primary diagnosis**, with the signals and degraded services behind it
 - Detect **SLOs at risk**, before they’re violated
-- See **service impact analysis and resolution recommendations** — all inside your Grafana dashboards
-- Feed Causely root cause alerts directly into **Grafana Alertmanager**, enriching your existing incident response workflows
+- Get **remediation guidance** and jump straight to the issue or diagnosis in Causely — all from your Grafana dashboards
+- Send Causely issue notifications to **Grafana Alertmanager**, enriching your existing incident response workflows
+
+### Panels
+- **Causely - Issues**: urgent issues, all active issues, or an overview with urgent and non-urgent counts. Expand an issue to see its primary diagnosis and remediation.
+- **Causely - Service Panel**: a single service's health, diagnoses and SLOs, or a collection of unhealthy services.
+- **Causely - Service Health Summary Panel**: service health counts across your environment.
 
 All of this is powered by Causely’s real-time reasoning engine, and enabled within minutes via [Grafana Beyla][6] — an eBPF-based auto-instrumentation agent that connects to your Kubernetes workloads with zero code changes.
 
