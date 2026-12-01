@@ -6,8 +6,8 @@
   "backend": true,
   "executable": "gpx_causely",
   "info": {
-    "keywords": ["app", "causely", "service-health", "root-cause", "monitoring"],
-    "description": "Causely App for Grafana provides real-time service health monitoring and insights. Track service dependencies, health status, and performance metrics in a unified dashboard.",
+    "keywords": ["app", "causely", "issues", "diagnosis", "service-health", "monitoring"],
+    "description": "Brings Causely issues into Grafana dashboards: the active issues affecting your services, the diagnosis behind each one, and service health and SLOs.",
     "author": {
       "name": "esara"
     },
@@ -45,7 +45,7 @@
     {
       "type": "panel",
       "name": "causely-rootcause-panel",
-      "path": "panels/components/causely-rootCause-panel/plugin.json"
+      "path": "panels/components/causely-issues-panel/plugin.json"
     },
     {
       "type": "panel",

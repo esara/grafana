@@ -5,7 +5,7 @@
   "id": "causely-servicecard-panel",
   "info": {
     "keywords": ["panel", "causely", "service-card", "monitoring"],
-    "description": "2 Configurations available.  Collection - Displays unhealthy services in real-time and the root causes impacting them.  Single Service - Displays a single service and current health status.",
+    "description": "2 Configurations available.  Collection - Displays unhealthy services in real-time and the diagnoses impacting them.  Single Service - Displays a single service and current health status.",
     "author": {
       "name": "vnikitenko"
     },

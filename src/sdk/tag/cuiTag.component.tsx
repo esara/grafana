@@ -27,7 +27,7 @@ export const CuiTag: React.FC<CuiTagProps> = ({
       whiteSpace: 'nowrap',
       backgroundColor: theme.colors.action.hover,
       color: theme.colors.text.primary,
-      fontSize: theme.typography.bodySmall.fontSize,
+      fontSize: theme.typography.sm.fontSize,
     }),
   );
 
