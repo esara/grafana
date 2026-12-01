@@ -91,7 +91,7 @@
           "type": "causely-rootcause-panel"
         }
       ],
-      "title": "02- Urgent Root Cause Global ",
+      "title": "02 - Urgent Issues Global",
       "type": "row"
     },
     {
@@ -180,7 +180,7 @@
           "type": "causely-rootcause-panel"
         }
       ],
-      "title": "02 - Urgent Root Cause Other Scopes",
+      "title": "02 - Urgent Issues Other Scopes",
       "type": "row"
     },
     {
@@ -217,11 +217,11 @@
             "panelType": "headlines"
           },
           "pluginVersion": "1.1.1",
-          "title": "HeadLines Global",
+          "title": "Overview Global",
           "type": "causely-rootcause-panel"
         }
       ],
-      "title": "03 - HeadLines Global",
+      "title": "03 - Issues Overview Global",
       "type": "row"
     },
     {
@@ -265,11 +265,11 @@
             "panelType": "headlines"
           },
           "pluginVersion": "11.6.0",
-          "title": "HeadLines (Scope EmptyState)",
+          "title": "Overview (Scope EmptyState)",
           "type": "causely-rootcause-panel"
         }
       ],
-      "title": "03 - HeadLine Other Scopes",
+      "title": "03 - Issues Overview Other Scopes",
       "type": "row"
     },
     {
