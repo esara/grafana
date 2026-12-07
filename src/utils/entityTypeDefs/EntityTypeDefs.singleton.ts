@@ -99,9 +99,11 @@ export class EntityTypeDefs implements AppStateEntityTypeDefModel {
 
     return {
       name: indicatorName,
+      displayName: StringsUtil.splitCamelCase(indicatorName),
       description: StringsUtil.splitCamelCase(indicatorName),
       attributes: [],
       symptoms: [],
+      symptomEnabled: false,
       type: 'string',
     };
   }
