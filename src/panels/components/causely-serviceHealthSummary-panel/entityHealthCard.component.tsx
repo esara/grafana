@@ -46,11 +46,11 @@ const getEntityHealthCardStyles = (theme: GrafanaTheme2, severity: string) => ({
   }),
   count: css({
     margin: theme.spacing(1, 0),
-    fontSize: theme.typography.h4.fontSize,
+    fontSize: theme.typography.md.fontSize,
     color: severityColor(theme, severity),
   }),
   percentage: css({
-    fontSize: theme.typography.bodySmall.fontSize,
+    fontSize: theme.typography.sm.fontSize,
     color: theme.colors.text.secondary,
   }),
   total: css({}),
@@ -79,7 +79,7 @@ export const EntityHealthCard: FC<EntityHealthCardProps> = (props: EntityHealthC
             <span className={styles.total}>{`out of ${total} ${label.toLowerCase()}.`}</span>
           </p>
           {rootCauseCount > 0 && (
-            <p className={styles.rootCauseSummary}>{`Caused by ${rootCauseCount} root cause(s).`}</p>
+            <p className={styles.rootCauseSummary}>{`Caused by ${rootCauseCount} ${rootCauseCount === 1 ? 'diagnosis' : 'diagnoses'}.`}</p>
           )}
         </Card.Description>
       </Card>
