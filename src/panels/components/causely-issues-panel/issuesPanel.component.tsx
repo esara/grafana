@@ -1,4 +1,5 @@
 import React from 'react';
+import { getTypography } from 'utils/theme/typography.util';
 import { css } from '@emotion/css';
 import { GrafanaTheme2, PanelProps } from '@grafana/data';
 import { TextLink, useStyles2 } from '@grafana/ui';
@@ -50,7 +51,7 @@ const getStyles = (theme: GrafanaTheme2) => ({
     borderTop: '3px solid',
   }),
   statValue: css({
-    fontSize: theme.typography.xl.fontSize,
+    fontSize: getTypography(theme).xl.fontSize,
     fontWeight: theme.typography.fontWeightMedium,
   }),
   allClear: css({

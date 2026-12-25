@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { getTypography } from 'utils/theme/typography.util';
 import { css } from '@emotion/css';
 import { GrafanaTheme2 } from '@grafana/data';
 import { Button, LoadingPlaceholder, TextLink, useStyles2 } from '@grafana/ui';
@@ -31,7 +32,7 @@ const getStyles = (theme: GrafanaTheme2) => ({
   }),
   title: css({
     fontWeight: theme.typography.fontWeightMedium,
-    fontSize: theme.typography.base.fontSize,
+    fontSize: getTypography(theme).base.fontSize,
   }),
   tags: css({
     display: 'flex',
@@ -40,14 +41,14 @@ const getStyles = (theme: GrafanaTheme2) => ({
   }),
   meta: css({
     color: theme.colors.text.secondary,
-    fontSize: theme.typography.sm.fontSize,
+    fontSize: getTypography(theme).sm.fontSize,
   }),
   diagnosis: css({
     display: 'flex',
     flexDirection: 'column',
     gap: theme.spacing(0.5),
     paddingTop: theme.spacing(0.5),
-    fontSize: theme.typography.sm.fontSize,
+    fontSize: getTypography(theme).sm.fontSize,
   }),
   label: css({
     color: theme.colors.text.secondary,

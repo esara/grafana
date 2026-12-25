@@ -1,4 +1,5 @@
 import React, { FC, ReactElement } from 'react';
+import { getTypography } from 'utils/theme/typography.util';
 import { Card, useStyles2 } from '@grafana/ui';
 import { css } from '@emotion/css';
 import { GrafanaTheme2 } from '@grafana/data';
@@ -46,11 +47,11 @@ const getEntityHealthCardStyles = (theme: GrafanaTheme2, severity: string) => ({
   }),
   count: css({
     margin: theme.spacing(1, 0),
-    fontSize: theme.typography.md.fontSize,
+    fontSize: getTypography(theme).md.fontSize,
     color: severityColor(theme, severity),
   }),
   percentage: css({
-    fontSize: theme.typography.sm.fontSize,
+    fontSize: getTypography(theme).sm.fontSize,
     color: theme.colors.text.secondary,
   }),
   total: css({}),
@@ -79,7 +80,9 @@ export const EntityHealthCard: FC<EntityHealthCardProps> = (props: EntityHealthC
             <span className={styles.total}>{`out of ${total} ${label.toLowerCase()}.`}</span>
           </p>
           {rootCauseCount > 0 && (
-            <p className={styles.rootCauseSummary}>{`Caused by ${rootCauseCount} ${rootCauseCount === 1 ? 'diagnosis' : 'diagnoses'}.`}</p>
+            <p
+              className={styles.rootCauseSummary}
+            >{`Caused by ${rootCauseCount} ${rootCauseCount === 1 ? 'diagnosis' : 'diagnoses'}.`}</p>
           )}
         </Card.Description>
       </Card>
