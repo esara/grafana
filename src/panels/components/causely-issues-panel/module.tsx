@@ -1,5 +1,6 @@
 import { PanelModel, PanelPlugin } from '@grafana/data';
 import { ScopeSelectEditor } from '../panelOptions/scopeSelectEditor/scopeSelectEditor.component';
+import { VariableScopesEditor } from '../panelOptions/variableScopesEditor/variableScopesEditor.component';
 import { IssuesPanel } from './issuesPanel.component';
 import { DEFAULT_MAX_ISSUES, IssuesPanelMode, IssuesPanelOptions, normalizeOptions } from './issuesPanel.types';
 
@@ -36,5 +37,13 @@ export const plugin = new PanelPlugin<IssuesPanelOptions>(IssuesPanel)
         path: 'apiUserScope',
         name: 'User Scope',
         editor: ScopeSelectEditor,
+      })
+      .addCustomEditor({
+        id: 'variableScopes',
+        path: 'variableScopes',
+        name: 'Dashboard variables',
+        description:
+          'Narrow the scope with dashboard variables, e.g. $namespace. "All" or an empty value adds no filter.',
+        editor: VariableScopesEditor,
       });
   });

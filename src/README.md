@@ -52,12 +52,24 @@ With Causely + Grafana, you can:
 - Get **remediation guidance** and jump straight to the issue or diagnosis in Causely — all from your Grafana dashboards
 - Send Causely issue notifications to **Grafana Alertmanager**, enriching your existing incident response workflows
 
+### Pages
+- **Issues**: the active issues across your environment, with a link to the full list in Causely. It appears in the Grafana navigation once the app is enabled.
+
 ### Panels
 - **Causely - Issues**: urgent issues, all active issues, or an overview with urgent and non-urgent counts. Expand an issue to see its primary diagnosis and remediation.
 - **Causely - Service Panel**: a single service, or the unhealthy services. Each service shows its health, the active issues it is part of (on it, on its workloads, or caused by other services), its signals and its SLOs.
 - **Causely - Service Health Summary Panel**: service counts by health, plus the number of urgent and non-urgent active issues.
 
 All of this is powered by Causely’s real-time reasoning engine, and enabled within minutes via [Grafana Beyla][6] — an eBPF-based auto-instrumentation agent that connects to your Kubernetes workloads with zero code changes.
+
+### Dashboard variables
+The Issues panel and the service panel's "Unhealthy services" mode can take their scope from dashboard variables. In the panel options, under "Dashboard variables", pick a scope type (for example Kubernetes namespace) and a variable such as `$namespace`. A dashboard with a namespace variable then shows that namespace's issues, and the choice in the Causely scope setting is narrowed by it. A variable set to "All", or one that is empty, adds no filter.
+
+### Data source and annotations
+The **Causely** data source returns issues as a table and as annotations. Add it from Connections, then:
+- **Annotations:** in dashboard settings, add an annotation query that uses the Causely data source. Each issue shows on your latency and error charts as a region from when it started to when it ended, or to the end of the time range while it is still active. Pick Active, Historical or both, and urgent or non-urgent issues.
+- **Tables:** use it as a panel query for a list of issues with their urgency, state, entity and a link to the issue in Causely.
+- **Scope:** limit a query to a scope with dashboard variables, in the same way as for the panels.
 
 ## Need Help 
 - Access the Causely documentation at [Causely documentation][2]

@@ -4,9 +4,12 @@ import { ApiUserScope } from 'api/api.types';
 import { ServiceCardsPanel } from './serviceCardsPanel.component';
 import { ServiceSelectEditor } from '../panelOptions/scopeSelectEditor/serviceSelectEditor.component';
 import { ComboboxOption } from '@grafana/ui';
+import { VariableScopeMapping } from 'utils/scope/scopeVariables.util';
+import { VariableScopesEditor } from '../panelOptions/variableScopesEditor/variableScopesEditor.component';
 
 export type ServiceCardsPanelOptions = {
   apiUserScope: ApiUserScope;
+  variableScopes?: VariableScopeMapping[];
   panelType: PanelType;
   pageSize?: PageSize;
   singleServiceData?: ComboboxOption<string>;
@@ -49,6 +52,14 @@ export const plugin = new PanelPlugin<ServiceCardsPanelOptions>(ServiceCardsPane
       path: 'apiUserScope',
       name: 'User Scope',
       editor: ScopeSelectEditor,
+      showIf: (options) => options.panelType === PanelType.Collection,
+    })
+    .addCustomEditor({
+      id: 'variableScopes',
+      path: 'variableScopes',
+      name: 'Dashboard variables',
+      description: 'Narrow the scope with dashboard variables, e.g. $namespace. "All" or an empty value adds no filter.',
+      editor: VariableScopesEditor,
       showIf: (options) => options.panelType === PanelType.Collection,
     })
     .addSelect({
