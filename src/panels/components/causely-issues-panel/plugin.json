@@ -1,11 +1,11 @@
 {
   "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
   "type": "panel",
-  "name": "Causely - Root Cause Panel",
+  "name": "Causely - Issues",
   "id": "causely-rootcause-panel",
   "info": {
-    "keywords": ["panel", "causely", "root-cause", "monitoring"],
-    "description": "A panel that displays urgent root causes in real-time and root cause headlines. The headlines view shows both urgent root causes as they happen and notable root causes from the past 24 hours.",
+    "keywords": ["panel", "causely", "issues", "diagnosis", "monitoring"],
+    "description": "Shows the active Causely issues for a scope: urgent issues, all active issues split into urgent and non-urgent, or an overview with counts. Each issue shows its primary diagnosis, signals and degraded services, and links to the issue in Causely.",
     "author": {
       "name": "vnikitenko"
     },

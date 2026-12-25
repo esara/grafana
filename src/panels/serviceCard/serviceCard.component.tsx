@@ -99,7 +99,7 @@ export const ServiceCardComponent: React.FC<ServiceCardProps> = ({ serviceCardEn
       <Divider />
 
       <CUISection>
-        <CUIHeading>{rootCauseCount < 2 ? 'Root Cause' : `Root Causes (${rootCauseCount})`}</CUIHeading>
+        <CUIHeading>{rootCauseCount < 2 ? 'Diagnosis' : `Diagnoses (${rootCauseCount})`}</CUIHeading>
         <CUIRenderWhen condition={ObjectsUtil.isUnset(relatedDefects)}>
           <CUISectionDescription>
             <CUIText variant="secondary">No related defects</CUIText>
@@ -107,7 +107,7 @@ export const ServiceCardComponent: React.FC<ServiceCardProps> = ({ serviceCardEn
         </CUIRenderWhen>
 
         <CUIRenderWhen condition={noRootCauses}>
-          {renderCUISectionDescription('No root cause identified impacting this service')}
+          {renderCUISectionDescription('No diagnosis identified impacting this service')}
         </CUIRenderWhen>
 
         <CUIRenderWhen condition={!noRootCauses}>
@@ -125,7 +125,7 @@ export const ServiceCardComponent: React.FC<ServiceCardProps> = ({ serviceCardEn
             <CUIRenderWhen condition={relatedDefects?.impactingDefects?.length > 0}>
               {relatedDefects?.impactingDefects?.map((defect) =>
                 renderCUISectionDescriptionWithUrgentHighlight(
-                  `Cross-Service Root Cause - ${DefectsUtil.defectOnEntityDescription(defect)}`,
+                  `Cross-Service Diagnosis - ${DefectsUtil.defectOnEntityDescription(defect)}`,
                   defect,
                 ),
               )}
@@ -137,9 +137,9 @@ export const ServiceCardComponent: React.FC<ServiceCardProps> = ({ serviceCardEn
       <Divider />
 
       <CUISection>
-        <CUIHeading>Symptoms</CUIHeading>
+        <CUIHeading>Signals</CUIHeading>
         <CUIRenderWhen condition={ArraysUtil.isEmpty(activeSymptoms)}>
-          {renderCUISectionDescription('No active symptoms on this service')}
+          {renderCUISectionDescription('No active signals on this service')}
         </CUIRenderWhen>
         <CUIRenderWhen condition={ArraysUtil.isNotEmpty(activeSymptoms)}>
           {serviceCardEntity.symptoms
