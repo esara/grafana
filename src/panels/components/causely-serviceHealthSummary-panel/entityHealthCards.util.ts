@@ -1,34 +1,17 @@
-import { ApiDefectCount, ApiEntityTypeCount } from "api/api.types";
+import { ApiEntityTypeCount } from 'api/api.types';
 
 export type EntityHealthCardData = {
   title: string;
   percentage: string;
   severity: string;
   count: number;
-  rootCauseCount: number;
   total: number;
 };
 
-
-export enum ApiDefectSeverity {
-  Critical = 'Critical',
-  High = 'High',
-  Low = 'Low',
-  Medium = 'Medium'
-}
-
-const defectSeverityToEntitySeverityMap: {[key: string]: string} = {
-  [ApiDefectSeverity.Critical]: 'Critical',
-  [ApiDefectSeverity.High]: 'Major',
-  [ApiDefectSeverity.Medium]: 'Minor',
-  [ApiDefectSeverity.Low]: 'Minor',
-};
-
 export class EntityHealthCardsUtil {
-
   private static calculatePercentage(part: number, total: number): string {
     if (total === 0) {
-      return "Total cannot be zero";
+      return 'Total cannot be zero';
     }
 
     let percentage = (part / total) * 100;
@@ -52,42 +35,35 @@ export class EntityHealthCardsUtil {
         return 5;
     }
   }
-  
+
   private static getTitle(severity: string): string {
     switch (severity.toLowerCase()) {
-      case "normal":
-        return "Healthy Services";
-      case "warning":
+      case 'normal':
+        return 'Healthy Services';
+      case 'warning':
         return 'Services with Symptoms';
-      case "minor":
+      case 'minor':
         return 'Services with Opportunities';
-      case "major":
+      case 'major':
         return 'Services with SLO At Risk';
-      case "critical":
+      case 'critical':
         return 'Services with SLO Violations';
       default:
-        return "Unknown Severity"
+        return 'Unknown Severity';
     }
   }
-  public static toEntityHealthCardDataList(
-    defectCounts: ApiDefectCount[],
-    entityTypeCounts: ApiEntityTypeCount[],
-  ): EntityHealthCardData[] {
+  public static toEntityHealthCardDataList(entityTypeCounts: ApiEntityTypeCount[]): EntityHealthCardData[] {
     const totalEntityCount = entityTypeCounts.reduce((total, entityTypeCount) => total + entityTypeCount.count, 0);
 
-    const entitySeverityCounts: {[key: string]: number} = (entityTypeCounts ?? []).reduce((map: {[key: string]: number}, entityTypeCount) => {
-      if (entityTypeCount.severity) {
-        map[entityTypeCount.severity] = (map[entityTypeCount.severity] ?? 0) + entityTypeCount.count;
-      }
-      return map;
-    }, {});
-
-    const defectSeverityCounts = (defectCounts ?? []).reduce((map: {[key: string]: number}, defectCount) => {
-      if (defectCount.severity) {
-        map[defectCount.severity] = (map[defectCount.severity] ?? 0) + defectCount.defectCount;
-      }
-      return map;
-    }, {});
+    const entitySeverityCounts: { [key: string]: number } = (entityTypeCounts ?? []).reduce(
+      (map: { [key: string]: number }, entityTypeCount) => {
+        if (entityTypeCount.severity) {
+          map[entityTypeCount.severity] = (map[entityTypeCount.severity] ?? 0) + entityTypeCount.count;
+        }
+        return map;
+      },
+      {}
+    );
 
     return Object.keys(entitySeverityCounts)
       .map((severity: string) => {
@@ -96,13 +72,13 @@ export class EntityHealthCardsUtil {
           title: EntityHealthCardsUtil.getTitle(severity),
           count: entitySeverityCounts[severity],
           percentage: EntityHealthCardsUtil.calculatePercentage(entitySeverityCounts[severity], totalEntityCount),
-          rootCauseCount: defectSeverityToEntitySeverityMap.hasOwnProperty(severity)
-            ? defectSeverityCounts[defectSeverityToEntitySeverityMap[severity]]
-            : 0,
           total: totalEntityCount,
         };
       })
-        .sort((a, b) =>
-            EntityHealthCardsUtil.getSeveritySortOrder(a.severity) - EntityHealthCardsUtil.getSeveritySortOrder(b.severity));
+      .sort(
+        (a, b) =>
+          EntityHealthCardsUtil.getSeveritySortOrder(a.severity) -
+          EntityHealthCardsUtil.getSeveritySortOrder(b.severity)
+      );
   }
 }

@@ -21,3 +21,10 @@ Issue-first update, in line with the current Causely UI:
 - Links open the current Causely pages: issues, diagnoses and topology.
 - "Root cause" is now "diagnosis" and "symptom" is now "signal" throughout.
 - The legacy `headlines` and root-cause list queries are no longer used.
+
+Service panels, issue-first:
+
+- The service panel shows the active **issues** a service is part of (on the service, on its workloads, or caused by another service) instead of a list of diagnoses, with the same title, urgency and Active/Inactive Diagnosis wording as the Causely UI, each linking to the issue. A health line says whether there is an active diagnosis, only active signals, or nothing.
+- The Service Health Summary panel shows the number of urgent and non-urgent active issues next to its service health counts. The per-card "Caused by N diagnoses" line is gone: it only worked for the Critical card.
+- Panel options keep their saved values; the service panel's modes are now labelled "Single service" and "Unhealthy services".
+- The legacy `entityRelatedDefects` and `defectCounts` queries are no longer used.

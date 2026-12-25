@@ -54,8 +54,8 @@ With Causely + Grafana, you can:
 
 ### Panels
 - **Causely - Issues**: urgent issues, all active issues, or an overview with urgent and non-urgent counts. Expand an issue to see its primary diagnosis and remediation.
-- **Causely - Service Panel**: a single service's health, diagnoses and SLOs, or a collection of unhealthy services.
-- **Causely - Service Health Summary Panel**: service health counts across your environment.
+- **Causely - Service Panel**: a single service, or the unhealthy services. Each service shows its health, the active issues it is part of (on it, on its workloads, or caused by other services), its signals and its SLOs.
+- **Causely - Service Health Summary Panel**: service counts by health, plus the number of urgent and non-urgent active issues.
 
 All of this is powered by Causely’s real-time reasoning engine, and enabled within minutes via [Grafana Beyla][6] — an eBPF-based auto-instrumentation agent that connects to your Kubernetes workloads with zero code changes.
 

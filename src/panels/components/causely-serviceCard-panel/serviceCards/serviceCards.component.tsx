@@ -1,7 +1,8 @@
 import { ServiceCardComponent } from 'panels/serviceCard/serviceCard.component';
 import React from 'react';
 import { CuiLoadingErrorWrapper } from 'sdk/loadingErrorWrapper/cuiLoadingErrorWrapper.component';
-import { ServiceCardEntity, useServiceCardsApi } from './useServiceCardsApi';
+import { useServiceCardsApi } from './useServiceCardsApi';
+import { ServiceCardEntity } from 'panels/serviceCard/serviceCard.types';
 import { ObjectsUtil } from 'utils/objects/objects.util';
 import { CuiPagination, CuiPaginationDirection } from 'sdk/pagination/cuiPagination.component';
 import { CUIText } from 'sdk/text/cui-text.component';
@@ -85,7 +86,7 @@ export const ServiceCardsComponent: React.FC<ServiceCardsComponentProps> = ({ pa
       <CUIRenderWhen condition={serviceCounts.unhealthy > 0}>
         <div className={styles.description}>
           <CUIText size="1.125">
-            {serviceCounts.unhealthy} of out {serviceCounts.total} services unhealthy
+            {serviceCounts.unhealthy} out of {serviceCounts.total} services unhealthy
           </CUIText>
         </div>
         <div className={styles.grid}>

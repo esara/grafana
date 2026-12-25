@@ -30,7 +30,7 @@ const getSingleServiceStyles = (theme: GrafanaTheme2) => ({
     minWidth: '25rem',
     maxWidth: '25rem',
     margin: theme.spacing(1),
-    height: '23rem',
+    minHeight: '23rem',
     padding: theme.spacing(2),
     '&:hover': {
       transform: 'scale(1.02)',
