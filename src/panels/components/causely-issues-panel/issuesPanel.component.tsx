@@ -6,6 +6,7 @@ import { TextLink, useStyles2 } from '@grafana/ui';
 import { CuiRenderWhenAuthenticated } from 'sdk/renderWhenAuthenticated/cuiRenderWhenAuthenticated.component';
 import { CuiLoadingErrorWrapper } from 'sdk/loadingErrorWrapper/cuiLoadingErrorWrapper.component';
 import { ApiScope } from 'api/api.types';
+import { useScopedOptions } from 'hooks/useScopedOptions.hook';
 import { IssueSeverityFilter, RouteUtil } from 'utils/route/route.util';
 import { SEVERITY_COLORS } from 'utils/issues/issues.util';
 import { IssuesPanelMode, IssuesPanelOptions, normalizeOptions } from './issuesPanel.types';
@@ -89,7 +90,7 @@ const IssueSection = ({ title, list, emptyText, viewAllUrl }: SectionProps) => {
   );
 };
 
-const IssuesPanelContent = ({ options }: { options: IssuesPanelOptions }) => {
+export const IssuesPanelContent = ({ options }: { options: IssuesPanelOptions }) => {
   const styles = useStyles2(getStyles);
   const { panelType, apiUserScope, maxIssues } = options;
   const { data, isLoading, error } = useIssuesPanelApi(panelType, apiUserScope, maxIssues);
@@ -159,10 +160,12 @@ const IssuesPanelContent = ({ options }: { options: IssuesPanelOptions }) => {
   );
 };
 
-export const IssuesPanel: React.FC<PanelProps<IssuesPanelOptions>> = ({ options }) => {
+export const IssuesPanel: React.FC<PanelProps<IssuesPanelOptions>> = ({ options, replaceVariables }) => {
+  const scopedOptions = useScopedOptions(normalizeOptions(options), replaceVariables);
+
   return (
     <CuiRenderWhenAuthenticated>
-      <IssuesPanelContent options={normalizeOptions(options)} />
+      <IssuesPanelContent options={scopedOptions} />
     </CuiRenderWhenAuthenticated>
   );
 };

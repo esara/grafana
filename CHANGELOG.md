@@ -28,3 +28,9 @@ Service panels, issue-first:
 - The Service Health Summary panel shows the number of urgent and non-urgent active issues next to its service health counts. The per-card "Caused by N diagnoses" line is gone: it only worked for the Critical card.
 - Panel options keep their saved values; the service panel's modes are now labelled "Single service" and "Unhealthy services".
 - The legacy `entityRelatedDefects` and `defectCounts` queries are no longer used.
+
+Grafana-native integration:
+
+- **Dashboard variables set the scope.** The Issues panel and the service panel's "Unhealthy services" mode take scope types from dashboard variables, such as `$namespace`, narrowing the saved Causely scope. "All" or an empty variable adds no filter. Existing dashboards are unchanged.
+- **New Causely data source.** Returns issues as a table and as annotations, so issue start and end times show on your existing charts. Queries can filter by active or historical, by urgency, and by a scope set from dashboard variables.
+- **New Issues page** replaces the template's leftover placeholder: the active issues across your environment, with a link to Causely. It shows in the Grafana navigation.
