@@ -1,51 +1,48 @@
-import { useState, useEffect } from 'react';
-import { EntityHealthCardsUtil } from "./entityHealthCards.util";
-import { EntityHealthCardData } from "./entityHealthCard.component";
-import { GetEntityCountQueryData, QueryEntityTypeCounts } from 'api/graphql/queries/queryEntityTypeCounts';
-import { ApiDefectCount, ApiEntityTypeCount, ApiQueryEntityTypeCountsArgs } from 'api/api.types';
-import { QueryResult } from 'api/apiUtil';
-import { GetDefectCountQueryData, QueryDefectCounts } from 'api/graphql/queries/queryDefectCounts';
+import { useState, useEffect, useCallback } from 'react';
+import { ApiIssueState, ApiQueryEntityTypeCountsArgs } from 'api/api.types';
+import { QueryEntityTypeCounts } from 'api/graphql/queries/queryEntityTypeCounts';
+import { QueryIssueCounts } from 'api/graphql/queries/queryIssues';
+import { IssueCountsSummary, IssuesUtil } from 'utils/issues/issues.util';
+import { EntityHealthCardsUtil } from './entityHealthCards.util';
+import { EntityHealthCardData } from './entityHealthCard.component';
 
 const entityCountVariables: ApiQueryEntityTypeCountsArgs = {
-        entityFilter: {
-            entityTypes: ['Service'],
-        },
+  entityFilter: {
+    entityTypes: ['Service'],
+  },
 };
+
+const REFRESH_INTERVAL_MS = 60000;
 
 export const useServiceHealthApi = () => {
-    const [isLoading, setIsLoading] = useState(true);
-    const [data, setData] = useState<EntityHealthCardData[]>([]);
-    const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [data, setData] = useState<EntityHealthCardData[]>([]);
+  const [issueCounts, setIssueCounts] = useState<IssueCountsSummary | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-    const fetchData = async () => {
-        try {
-            const promises: [Promise<QueryResult<GetEntityCountQueryData>>, Promise<QueryResult<GetDefectCountQueryData>>] = [
-                QueryEntityTypeCounts(entityCountVariables),
-                QueryDefectCounts(),
-            ];
-            Promise.all(promises)
-                .then((response) => {
-                    const entityCounts: ApiEntityTypeCount[] = response[0].data.entityTypeCounts ?? [];
-                    const defectCounts: ApiDefectCount[] = response[1]?.data?.defectCounts ?? [];
-                    return { entityCounts, defectCounts };
-                })
-                .then(({ entityCounts, defectCounts }) => {
-                    setData(EntityHealthCardsUtil.toEntityHealthCardDataList(defectCounts, entityCounts));
-                })
-        } catch (error) {
-            setError(error instanceof Error ? error.message : 'An unknown error occurred');
-        } finally {
-            setIsLoading(false);
-        }
-    };
+  const fetchData = useCallback(async () => {
+    try {
+      const [entityResponse, issueResponse] = await Promise.all([
+        QueryEntityTypeCounts(entityCountVariables),
+        QueryIssueCounts({ filter: { state: ApiIssueState.Active } }),
+      ]);
 
-    useEffect(() => {
-        fetchData();
-        const interval = setInterval(fetchData, 60000); // Update data every 60 seconds
+      setData(EntityHealthCardsUtil.toEntityHealthCardDataList(entityResponse?.data?.entityTypeCounts ?? []));
+      setIssueCounts(IssuesUtil.toCountsSummary(issueResponse?.data?.issueCounts ?? []));
+      setError(null);
+    } catch (err: any) {
+      setError(err?.data?.message ?? (err instanceof Error ? err.message : 'An unknown error occurred'));
+    } finally {
+      setIsLoading(false);
+    }
+  }, []);
 
-        return () => clearInterval(interval); // Cleanup interval
-    }, []);
+  useEffect(() => {
+    fetchData();
+    const interval = setInterval(fetchData, REFRESH_INTERVAL_MS);
 
-    return { isLoading, data, error, fetchData };
+    return () => clearInterval(interval);
+  }, [fetchData]);
+
+  return { isLoading, data, issueCounts, error, fetchData };
 };
-

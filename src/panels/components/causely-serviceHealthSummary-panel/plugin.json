@@ -5,7 +5,7 @@
   "id": "causely-service-panel",
   "info": {
     "keywords": ["panel", "causely", "service-health", "monitoring"],
-    "description": "A comprehensive panel that displays service health status, dependencies, and key metrics. Visualize service relationships and health indicators in an intuitive interface.",
+    "description": "Counts of your services by health, plus the number of urgent and non-urgent active issues, each linking to the Issues list in Causely.",
     "author": {
       "name": "vnikitenko"
     },

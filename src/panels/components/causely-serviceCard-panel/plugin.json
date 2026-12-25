@@ -5,7 +5,7 @@
   "id": "causely-servicecard-panel",
   "info": {
     "keywords": ["panel", "causely", "service-card", "monitoring"],
-    "description": "2 Configurations available.  Collection - Displays unhealthy services in real-time and the diagnoses impacting them.  Single Service - Displays a single service and current health status.",
+    "description": "Two modes. Unhealthy services: the services that are unhealthy right now, each with the active issues it is part of. Single service: one service with its health, the active issues it is part of, its signals and its SLOs.",
     "author": {
       "name": "vnikitenko"
     },

@@ -11,7 +11,6 @@ export type EntityHealthCardData = {
   percentage: string;
   severity: string;
   count: number;
-  rootCauseCount: number;
   total: number;
 };
 
@@ -55,18 +54,18 @@ const getEntityHealthCardStyles = (theme: GrafanaTheme2, severity: string) => ({
     color: theme.colors.text.secondary,
   }),
   total: css({}),
-  rootCauseSummary: css({}),
 });
 
 export const EntityHealthCard: FC<EntityHealthCardProps> = (props: EntityHealthCardProps): ReactElement => {
   const { data, label } = props;
-  const { severity, count, total, percentage, rootCauseCount, title } = data;
+  const { severity, count, total, percentage, title } = data;
 
   const openNewTab = useOpenNewTab();
   const styles = useStyles2(getEntityHealthCardStyles, severity);
 
+  // Unhealthy services are explained by issues, so those cards open the active issues; healthy ones open the services.
   const handleOnClick = () => {
-    openNewTab(RouteUtil.getServicesRoute());
+    openNewTab(severity.toLowerCase() === 'normal' ? RouteUtil.getServicesRoute() : RouteUtil.getIssuesRoutePath());
   };
 
   return (
@@ -79,11 +78,6 @@ export const EntityHealthCard: FC<EntityHealthCardProps> = (props: EntityHealthC
             <span className={styles.percentage}>({percentage})</span>
             <span className={styles.total}>{`out of ${total} ${label.toLowerCase()}.`}</span>
           </p>
-          {rootCauseCount > 0 && (
-            <p
-              className={styles.rootCauseSummary}
-            >{`Caused by ${rootCauseCount} ${rootCauseCount === 1 ? 'diagnosis' : 'diagnoses'}.`}</p>
-          )}
         </Card.Description>
       </Card>
     </div>
