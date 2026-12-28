@@ -1,3 +1,4 @@
+import { ApiUtil } from 'api/apiUtil';
 import { useCallback, useEffect, useState } from 'react';
 import { ApiDefectSeverity, ApiIssue, ApiIssueFilter, ApiIssueState, ApiUserScope } from 'api/api.types';
 import { QueryIssueCounts, QueryIssues } from 'api/graphql/queries/queryIssues';
@@ -20,12 +21,6 @@ export type IssuesPanelData = {
 
 const EMPTY_LIST: IssueList = { issues: [], totalCount: 0 };
 
-const toErrorMessage = (error: any): string => {
-  if (error?.data?.message) {
-    return error.data.error ? `${error.data.error}: ${error.data.message}` : error.data.message;
-  }
-  return error instanceof Error ? error.message : 'Failed to load issues';
-};
 
 /**
  * Active issues for a scope, fetched the way the Causely UI home page does: counts from `issueCounts`,
@@ -79,7 +74,7 @@ export const useIssuesPanelApi = (mode: IssuesPanelMode, scope: ApiUserScope, ma
       setData({ counts, urgent, nonUrgent });
       setError(null);
     } catch (err) {
-      setError(toErrorMessage(err));
+      setError(ApiUtil.toErrorMessage(err, 'Failed to load issues'));
     } finally {
       setIsLoading(false);
     }

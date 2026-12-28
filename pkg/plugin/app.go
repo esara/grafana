@@ -131,14 +131,32 @@ func (app *App) getValidToken() (string, error) {
 	}
 
 	// Authenticate and get new token
-	token, err := authenticate(loginUrl, payload)
+	token, lifetime, err := authenticate(loginUrl, payload)
 	if err != nil {
 		return "", fmt.Errorf("authentication failed: %w", err)
 	}
 
-	// Cache the token with 24-hour expiry minus a small buffer for safety
+	// Cache the token for the lifetime the login response reports, minus a safety buffer
 	app.token = token
-	app.tokenExpiry = time.Now().Add(43200 * time.Minute) // `12h to be safe
+	app.tokenExpiry = time.Now().Add(cacheLifetime(lifetime))
 
 	return token, nil
+}
+
+const (
+	tokenExpiryBuffer    = time.Minute
+	defaultTokenLifetime = 10 * time.Minute
+)
+
+// cacheLifetime returns how long to cache a token whose login response reported the given
+// validity. A missing validity falls back to a short default; a short one is halved so the
+// buffer never leaves it with no lifetime.
+func cacheLifetime(expiresIn time.Duration) time.Duration {
+	if expiresIn <= 0 {
+		return defaultTokenLifetime
+	}
+	if expiresIn <= 2*tokenExpiryBuffer {
+		return expiresIn / 2
+	}
+	return expiresIn - tokenExpiryBuffer
 }

@@ -1,3 +1,4 @@
+import { ApiUtil } from 'api/apiUtil';
 import { useState, useEffect, useCallback } from 'react';
 import { ApiIssueState, ApiQueryEntityTypeCountsArgs } from 'api/api.types';
 import { QueryEntityTypeCounts } from 'api/graphql/queries/queryEntityTypeCounts';
@@ -31,7 +32,7 @@ export const useServiceHealthApi = () => {
       setIssueCounts(IssuesUtil.toCountsSummary(issueResponse?.data?.issueCounts ?? []));
       setError(null);
     } catch (err: any) {
-      setError(err?.data?.message ?? (err instanceof Error ? err.message : 'An unknown error occurred'));
+      setError(ApiUtil.toErrorMessage(err));
     } finally {
       setIsLoading(false);
     }
