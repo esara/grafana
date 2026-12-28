@@ -20,6 +20,11 @@ const getSingleServiceStyles = (theme: GrafanaTheme2) => ({
     height: '100%',
     overflow: 'auto',
   }),
+  notFound: css({
+    color: theme.colors.text.secondary,
+    textAlign: 'center',
+    padding: theme.spacing(4),
+  }),
   card: css({
     cursor: 'pointer',
     transition: theme.transitions.create(['transform'], {
@@ -45,7 +50,19 @@ export const SingleServiceCardComponent: React.FC<SingleServiceCardComponentProp
   return (
     <CuiLoadingErrorWrapper isLoading={isLoading} error={error}>
       <div className={styles.wrapper}>
-        <div className={styles.card}>{data && <ServiceCardComponent serviceCardEntity={data} />}</div>
+        {data ? (
+          <div className={styles.card}>
+            <ServiceCardComponent serviceCardEntity={data} />
+          </div>
+        ) : (
+          !isLoading &&
+          !error && (
+            <div className={styles.notFound}>
+              The selected service could not be found in Causely. It may have been removed; choose another service in
+              the panel options.
+            </div>
+          )
+        )}
       </div>
     </CuiLoadingErrorWrapper>
   );

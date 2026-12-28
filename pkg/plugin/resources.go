@@ -41,27 +41,29 @@ func initHTTPClient() {
 }
 
 // authenticate sends a POST request to Frontegg to get the access token.
-func authenticate(loginUrl string, payload map[string]string) (string, error) {
+// authenticate logs in and returns the access token with its validity, taken from the
+// login response's expiresIn (seconds). A zero duration means the response had none.
+func authenticate(loginUrl string, payload map[string]string) (string, time.Duration, error) {
 	initHTTPClient()
 	if httpClientErr != nil {
-		return "", httpClientErr
+		return "", 0, httpClientErr
 	}
 
 	payloadBytes, err := json.Marshal(payload)
 	if err != nil {
-		return "", err
+		return "", 0, err
 	}
 
 	req, err := http.NewRequest(http.MethodPost, loginUrl, bytes.NewReader(payloadBytes))
 	if err != nil {
-		return "", err
+		return "", 0, err
 	}
 	req.Header.Set("accept", "application/json")
 	req.Header.Set("Content-Type", "application/json")
 
 	res, err := httpClient.Do(req)
 	if err != nil {
-		return "", err
+		return "", 0, err
 	}
 	defer func() {
 		if closeErr := res.Body.Close(); closeErr != nil {
@@ -73,19 +75,19 @@ func authenticate(loginUrl string, payload map[string]string) (string, error) {
 		responseData, _ := io.ReadAll(res.Body)
 		log.DefaultLogger.Error("Authentication failed", "status", res.Status, "responseLength", len(responseData))
 		log.DefaultLogger.Debug("Authentication failed response body (DEBUG only)", "response", string(responseData))
-		return "", fmt.Errorf("authentication failed, see Grafana server log for details")
+		return "", 0, fmt.Errorf("authentication failed, see Grafana server log for details")
 	}
 
 	responseData, err := io.ReadAll(res.Body)
 	if err != nil {
 		log.DefaultLogger.Error("Error reading response body", "error", err)
-		return "", fmt.Errorf("error reading response bod, see Grafana server log for details")
+		return "", 0, fmt.Errorf("error reading response bod, see Grafana server log for details")
 	}
 
 	var response UserResponse
 	if err = json.Unmarshal(responseData, &response); err != nil {
 		log.DefaultLogger.Error("Failed to parse response", "error", err)
-		return "", fmt.Errorf("failed to parse response, see Grafana server log for details")
+		return "", 0, fmt.Errorf("failed to parse response, see Grafana server log for details")
 	}
 
 	// Get token from either field
@@ -95,10 +97,10 @@ func authenticate(loginUrl string, payload map[string]string) (string, error) {
 	}
 	if token == "" {
 		log.DefaultLogger.Error("No access token found in response")
-		return "", fmt.Errorf("no access token found in response")
+		return "", 0, fmt.Errorf("no access token found in response")
 	}
 
-	return token, nil
+	return token, time.Duration(response.ExpiresIn) * time.Second, nil
 }
 
 // getGraphQL proxies the GraphQL request to the Causely API and returns the json response.

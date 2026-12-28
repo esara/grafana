@@ -17,32 +17,14 @@ Use Causely to:
 ## Requirements
 An active Causely subscription.  You can sign up for a free trial [here][3].
 
-## Install the Plugin on Grafana Cloud
+## Configuration
 
-**Prerequisite:**
-- Grafana Cloud account (including the free tier)
-- Causely credentials (either clientId/secret or username/password)
+Once the plugin is installed, enter your Causely credentials:
 
-**Steps:**
-1. In Grafana Cloud, go to **Administration** > **Plugins and data** > **Plugins** in the side navigation menu.
-2. Search for the **Causely** plugin and click to open the plugin page.
-3. Navigate to the **Configuration** tab
-4. Enter a valid **Causely clientId/secret** or **Causely username/password**.
-5. Click **Save Causely Credentials**.
-
-## Install the Plugin Directly
-
-Use the `GF_INSTALL_PLUGINS` environment variable when running Grafana:
-
-```sh
-GF_INSTALL_PLUGINS=esara-causely-app
-```
-
-or alternatively install using the Grafana CLI:
-
-```sh
-grafana cli plugins install esara-causely-app
-```
+1. Go to **Administration** > **Plugins and data** > **Plugins** and open the **Causely** plugin.
+2. Open the **Configuration** tab.
+3. Enter either a **Causely clientId/secret** or a **Causely username/password**.
+4. Click **Save Causely Credentials**.
 
 ## What You Get
 With Causely + Grafana, you can:

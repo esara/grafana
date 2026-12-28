@@ -1,3 +1,4 @@
+import { ApiUtil } from 'api/apiUtil';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import {
   ApiEntity,
@@ -210,7 +211,7 @@ export const useServiceCardsApi = ({ apiUserScope, pageSize }: ServiceCardsPanel
           setData(idToEntityMap);
         })
         .catch((error) => {
-          const errorMessage = `${error.data.error}: ${error.data.message}`;
+          const errorMessage = ApiUtil.toErrorMessage(error);
           console.error(`Query Failure "useServiceCardsApi": ${JSON.stringify(error)}`);
           setError(errorMessage);
         })

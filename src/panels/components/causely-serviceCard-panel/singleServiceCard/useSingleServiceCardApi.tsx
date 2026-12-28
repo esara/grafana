@@ -1,3 +1,4 @@
+import { ApiUtil } from 'api/apiUtil';
 import { useState, useEffect, useCallback } from 'react';
 import { ApiEntity, ApiEntityRelatedIssues, ApiIssueState, ApiSloEdge, ApiSloNode } from 'api/api.types';
 import { QueryEntityRelatedIssues } from 'api/graphql/queries/queryEntityRelatedIssues';
@@ -96,7 +97,7 @@ export const useSingleServiceCardApi = (singleServiceData: ComboboxOption<string
         setData(serviceCardEntity);
       })
       .catch((error) => {
-        const errorMessage = `${error.data.error}: ${error.data.message}`;
+        const errorMessage = ApiUtil.toErrorMessage(error);
         console.error(`Query Failure "useSingleServiceCardApi": ${JSON.stringify(error)}`);
         setError(errorMessage);
       })
