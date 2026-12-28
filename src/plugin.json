@@ -38,6 +38,14 @@
   },
   "includes": [
     {
+      "type": "page",
+      "name": "Issues",
+      "path": "/a/esara-causely-app",
+      "role": "Viewer",
+      "addToNav": true,
+      "defaultNav": true
+    },
+    {
       "type": "panel",
       "name": "causely-service-panel",
       "path": "panels/components/causely-serviceHealthSummary-panel/plugin.json"
@@ -51,6 +59,11 @@
       "type": "panel",
       "name": "causely-servicecard-panel",
       "path": "panels/components/causely-serviceCard-panel/plugin.json"
+    },
+    {
+      "type": "datasource",
+      "name": "esara-causely-datasource",
+      "path": "datasource/plugin.json"
     }
   ],
   "dependencies": {

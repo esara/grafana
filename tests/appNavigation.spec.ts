@@ -2,8 +2,8 @@
 import { ROUTES } from '../src/constants';
 
 // test.describe('navigating app', () => {
-//   test('page Hello World should render successfully', async ({ gotoPage, page }) => {
-//     await gotoPage(`/${ROUTES.HelloWorld}`);
-//     await expect(page.getByText('Hello world panel')).toBeVisible();
+//   test('the Issues page should render successfully', async ({ gotoPage, page }) => {
+//     await gotoPage(`/${ROUTES.Home}`);
+//     await expect(page.getByText('Active issues')).toBeVisible();
 //   });
 // });

@@ -6,10 +6,4 @@ export const AppPluginId = `${pluginJson.id}`;
 
 export enum ROUTES {
   Home = 'home',
-  HelloWorld = 'hello-world',
 }
-
-export const DATASOURCE_REF = {
-  uid: 'gdev-testdata',
-  type: 'testdata',
-};

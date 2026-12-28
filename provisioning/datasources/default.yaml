@@ -5,3 +5,7 @@ datasources:
     isDefault: false
     type: testdata
     uid: trlxrdZVk
+  - name: Causely
+    isDefault: false
+    type: esara-causely-datasource
+    uid: causely

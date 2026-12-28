@@ -1,4 +1,5 @@
 import { ApiUserScope } from 'api/api.types';
+import { VariableScopeMapping } from 'utils/scope/scopeVariables.util';
 
 export enum IssuesPanelMode {
   Urgent = 'urgent',
@@ -8,6 +9,7 @@ export enum IssuesPanelMode {
 
 export type IssuesPanelOptions = {
   apiUserScope: ApiUserScope;
+  variableScopes?: VariableScopeMapping[];
   panelType: IssuesPanelMode;
   maxIssues: number;
 };
