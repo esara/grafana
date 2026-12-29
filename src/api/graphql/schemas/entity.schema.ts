@@ -196,6 +196,6 @@ export const EntitySchema = `query entity($entityId: String, $activeOnly: Boolea
                 toTime
             }
         }
-        severity
+        health
     }
 }`;

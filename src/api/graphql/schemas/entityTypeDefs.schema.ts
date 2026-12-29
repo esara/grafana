@@ -210,7 +210,7 @@ export const EntityTypeSchema = `query entityTypeDefs($filter: EntityTypeDefFilt
                                 toTime
                             }
                         }
-                        severity
+                        health
                     }
                     entityType
                     active
@@ -414,7 +414,7 @@ export const EntityTypeSchema = `query entityTypeDefs($filter: EntityTypeDefFilt
                                 toTime
                             }
                         }
-                        severity
+                        health
                     }
                     entityType
                     active
@@ -627,7 +627,7 @@ export const EntityTypeSchema = `query entityTypeDefs($filter: EntityTypeDefFilt
                             toTime
                         }
                     }
-                    severity
+                    health
                 }
                 entityType
                 active
@@ -831,7 +831,7 @@ export const EntityTypeSchema = `query entityTypeDefs($filter: EntityTypeDefFilt
                             toTime
                         }
                     }
-                    severity
+                    health
                 }
                 entityType
                 active
@@ -1053,7 +1053,7 @@ export const EntityTypeSchema = `query entityTypeDefs($filter: EntityTypeDefFilt
                                     toTime
                                 }
                             }
-                            severity
+                            health
                         }
                         entityType
                         active
@@ -1257,7 +1257,7 @@ export const EntityTypeSchema = `query entityTypeDefs($filter: EntityTypeDefFilt
                                     toTime
                                 }
                             }
-                            severity
+                            health
                         }
                         entityType
                         active
@@ -1470,7 +1470,7 @@ export const EntityTypeSchema = `query entityTypeDefs($filter: EntityTypeDefFilt
                                 toTime
                             }
                         }
-                        severity
+                        health
                     }
                     entityType
                     active
@@ -1686,7 +1686,7 @@ export const EntityTypeSchema = `query entityTypeDefs($filter: EntityTypeDefFilt
                                 toTime
                             }
                         }
-                        severity
+                        health
                     }
                     entityType
                     active

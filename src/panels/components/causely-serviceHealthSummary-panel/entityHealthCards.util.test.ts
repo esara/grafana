@@ -1,8 +1,8 @@
 import { ApiEntityTypeCount } from 'api/api.types';
 import { EntityHealthCardsUtil } from './entityHealthCards.util';
 
-const toCount = (severity: string, count: number): ApiEntityTypeCount =>
-  ({ entityType: 'Service', severity, count }) as ApiEntityTypeCount;
+const toCount = (health: string, count: number): ApiEntityTypeCount =>
+  ({ entityType: 'Service', health, count }) as ApiEntityTypeCount;
 
 describe('EntityHealthCardsUtil.toEntityHealthCardDataList', () => {
   it('builds one card per health state, worst first, with percentages of all services', () => {
@@ -12,7 +12,7 @@ describe('EntityHealthCardsUtil.toEntityHealthCardDataList', () => {
       toCount('Warning', 3),
     ]);
 
-    expect(cards.map((c) => [c.severity, c.title, c.count, c.percentage, c.total])).toEqual([
+    expect(cards.map((c) => [c.health, c.title, c.count, c.percentage, c.total])).toEqual([
       ['Critical', 'Services with SLO Violations', 1, '10%', 10],
       ['Warning', 'Services with Symptoms', 3, '30%', 10],
       ['Normal', 'Healthy Services', 6, '60%', 10],

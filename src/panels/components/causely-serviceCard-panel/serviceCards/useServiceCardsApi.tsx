@@ -27,7 +27,7 @@ const UnHealthyServiceStates = new Set(['Critical', 'Major', 'Minor', 'Warning']
 const entityConnectionVariables: ApiQueryEntityConnectionArgs = {
   entityFilter: {
     entityTypes: ['Service'],
-    severities: Array.from(UnHealthyServiceStates),
+    health: Array.from(UnHealthyServiceStates),
   },
 };
 
@@ -61,7 +61,7 @@ export const useServiceCardsApi = ({ apiUserScope, pageSize }: ServiceCardsPanel
 
       response.data.entityTypeCounts.forEach((entityCount: ApiEntityTypeCount) => {
         totalServiceCount += entityCount.count;
-        if (UnHealthyServiceStates.has(entityCount.severity)) {
+        if (UnHealthyServiceStates.has(entityCount.health)) {
           unhealthyServiceCount += entityCount.count;
         }
       });

@@ -199,7 +199,7 @@ export const EntityConnectionSchema = `query entityConnection($entityFilter: Ent
                         toTime
                     }
                 }
-                severity
+                health
             }
             cursor
         }

@@ -147,7 +147,7 @@ export const SloConnectionSchema = `query sloConnection($filter: SloFilter, $fir
                             toTime
                         }
                     }
-                    severity
+                    health
                 }
                 relatedEntity{
                     id
@@ -292,7 +292,7 @@ export const SloConnectionSchema = `query sloConnection($filter: SloFilter, $fir
                             toTime
                         }
                     }
-                    severity
+                    health
                 }
                 metrics{
                     id

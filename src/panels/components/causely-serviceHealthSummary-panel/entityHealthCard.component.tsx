@@ -9,7 +9,7 @@ import { useOpenNewTab } from 'hooks/useOpenNewTab.hook';
 export type EntityHealthCardData = {
   title: string;
   percentage: string;
-  severity: string;
+  health: string;
   count: number;
   total: number;
 };
@@ -19,8 +19,8 @@ type EntityHealthCardProps = {
   label: string;
 };
 
-function severityColor(theme: GrafanaTheme2, severity: string): string {
-  const s = severity.toLowerCase();
+function healthColor(theme: GrafanaTheme2, health: string): string {
+  const s = health.toLowerCase();
   if (s === 'critical') {
     return theme.colors.error.main;
   }
@@ -36,7 +36,7 @@ function severityColor(theme: GrafanaTheme2, severity: string): string {
   return theme.colors.text.primary;
 }
 
-const getEntityHealthCardStyles = (theme: GrafanaTheme2, severity: string) => ({
+const getEntityHealthCardStyles = (theme: GrafanaTheme2, health: string) => ({
   root: css({}),
   content: css({
     margin: theme.spacing(1, 0),
@@ -47,7 +47,7 @@ const getEntityHealthCardStyles = (theme: GrafanaTheme2, severity: string) => ({
   count: css({
     margin: theme.spacing(1, 0),
     fontSize: getTypography(theme).md.fontSize,
-    color: severityColor(theme, severity),
+    color: healthColor(theme, health),
   }),
   percentage: css({
     fontSize: getTypography(theme).sm.fontSize,
@@ -58,14 +58,14 @@ const getEntityHealthCardStyles = (theme: GrafanaTheme2, severity: string) => ({
 
 export const EntityHealthCard: FC<EntityHealthCardProps> = (props: EntityHealthCardProps): ReactElement => {
   const { data, label } = props;
-  const { severity, count, total, percentage, title } = data;
+  const { health, count, total, percentage, title } = data;
 
   const openNewTab = useOpenNewTab();
-  const styles = useStyles2(getEntityHealthCardStyles, severity);
+  const styles = useStyles2(getEntityHealthCardStyles, health);
 
   // Unhealthy services are explained by issues, so those cards open the active issues; healthy ones open the services.
   const handleOnClick = () => {
-    openNewTab(severity.toLowerCase() === 'normal' ? RouteUtil.getServicesRoute() : RouteUtil.getIssuesRoutePath());
+    openNewTab(health.toLowerCase() === 'normal' ? RouteUtil.getServicesRoute() : RouteUtil.getIssuesRoutePath());
   };
 
   return (

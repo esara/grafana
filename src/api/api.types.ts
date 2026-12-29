@@ -910,7 +910,7 @@ export type ApiEntity = ApiNode & {
   issues: ApiIssue[];
   labels: ApiLabel[];
   name: Scalars['String']['output'];
-  severity: Scalars['String']['output'];
+  health: Scalars['String']['output'];
   slos: ApiSlo[];
   symptoms: ApiSymptom[];
   typeName: Scalars['String']['output'];
@@ -1002,7 +1002,7 @@ export type ApiEntityFilter = {
   nameExpr?: InputMaybe<Scalars['String']['input']>;
   relationFilters?: InputMaybe<ApiRelationExistenceFilter[]>;
   scopesFilter?: InputMaybe<ApiScopesFilterInput>;
-  severities?: InputMaybe<Array<Scalars['String']['input']>>;
+  health?: InputMaybe<Array<Scalars['String']['input']>>;
 };
 
 export type ApiEntityLogLine = {
@@ -1090,8 +1090,8 @@ export enum ApiEntitySortField {
   Dependencies = 'DEPENDENCIES',
   /** Count of unique incoming relations (callees, consumers, readers) */
   Dependents = 'DEPENDENTS',
-  /** Entity severity, then id. The default. */
-  Severity = 'SEVERITY',
+  /** Entity health, then id. The default. */
+  Health = 'HEALTH',
 }
 
 export type ApiEntitySortInput = {
@@ -1114,7 +1114,7 @@ export type ApiEntityTypeCount = {
   __typename?: 'EntityTypeCount';
   count: Scalars['Int']['output'];
   entityType: Scalars['String']['output'];
-  severity?: Maybe<Scalars['String']['output']>;
+  health?: Maybe<Scalars['String']['output']>;
 };
 
 export type ApiEntityTypeDef = {
@@ -3014,7 +3014,7 @@ export type ApiSloCount = {
   __typename?: 'SloCount';
   count: Scalars['Int']['output'];
   entityType: Scalars['String']['output'];
-  severity?: Maybe<Scalars['String']['output']>;
+  health?: Maybe<Scalars['String']['output']>;
 };
 
 export type ApiSloDataQuery = {
