@@ -73,7 +73,7 @@ export const ServiceHealthSummaryContent: React.FC = () => {
         <div className={styles.cards}>
           {data.map((entityHealthCardData: EntityHealthCardData) => {
             return (
-              <div key={entityHealthCardData.severity}>
+              <div key={entityHealthCardData.health}>
                 <EntityHealthCard data={entityHealthCardData} label="Services" />
               </div>
             );
